@@ -1,4 +1,13 @@
 import Config
+import Dotenvy
+
+env_dir_prefix = System.get_env("RELEASE_ROOT") || Path.expand("./envs")
+
+source!([
+  Path.absname(".env", env_dir_prefix),
+  Path.absname(".#{config_env()}.env", env_dir_prefix),
+  System.get_env()
+])
 
 # config/runtime.exs is executed for all environments, including
 # during releases. It is executed after compilation and before the
@@ -22,6 +31,12 @@ end
 
 config :stock_watcher, StockWatcherWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
+
+# Alpaca API Key
+config :stock_watcher, StockWatcher.External.AlpacaWebsocketClient,
+  api_key: env!("ALPACA_WEBSOCKET_API_KEY", :string),
+  secret: env!("ALPACA_WEBSOCKET_SECRET", :string),
+  market_data_url: env!("ALPACA_WEBSOCKET_MARKET_DATA_URL")
 
 if config_env() == :prod do
   database_url =

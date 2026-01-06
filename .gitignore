@@ -35,3 +35,4 @@ stock_watcher-*.tar
 npm-debug.log
 /assets/node_modules/
 
+/envs/

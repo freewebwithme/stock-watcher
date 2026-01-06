@@ -8,6 +8,7 @@ defmodule StockWatcher.Application do
   @impl true
   def start(_type, _args) do
     children = [
+      StockWatcher.External.AlpacaWebsocketClient,
       StockWatcherWeb.Telemetry,
       StockWatcher.Repo,
       {DNSCluster, query: Application.get_env(:stock_watcher, :dns_cluster_query) || :ignore},
